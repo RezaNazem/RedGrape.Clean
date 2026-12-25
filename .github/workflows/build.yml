@@ -1,15 +1,13 @@
 name: Release NuGet
 
 on:
-  pull_request_target:
+  push:
     branches:
       - main
-    types:
-      - closed
 
 jobs:
   release:
-    if: github.event.pull_request.merged == true
+    if: ${{ !startsWith(github.event.head_commit.message, 'bump template version ') }}
     runs-on: windows-latest
 
     permissions:
@@ -31,7 +29,7 @@ jobs:
       - name: Calculate release version
         shell: pwsh
         run: |
-          $title = "${{ github.event.pull_request.title }}"
+          $title = "${{ github.event.head_commit.message }}"
           $csprojPath = "working/RedGrape.Templates.csproj"
 
           [xml]$project = Get-Content $csprojPath
@@ -54,7 +52,7 @@ jobs:
             $nextVersion = [version]::new($currentVersion.Major, $currentVersion.Minor, $currentVersion.Build + 1)
           }
           else {
-            throw "PR title must start with fix, feat, or feat!."
+            throw "Commit message must start with fix, feat, or feat!."
           }
 
           $versionNode.InnerText = $nextVersion.ToString()
@@ -62,6 +60,18 @@ jobs:
 
           Write-Host "Current version: $currentVersionText"
           Write-Host "Next version: $nextVersion"
+
+      - name: Update README version rules
+        shell: pwsh
+        run: |
+          $readmePath = "README.md"
+          $content = Get-Content $readmePath -Raw
+          $currentVersion = (Select-String -Path "working/RedGrape.Templates.csproj" -Pattern '<PackageVersion>(.*?)</PackageVersion>').Matches[0].Groups[1].Value
+
+          $content = $content -replace 'for example `1\.1\.1` → `1\.1\.2`', 'for example `1.1.1` → `1.1.2`'
+          $content = $content -replace 'for example `1\.1\.1` → `1\.2\.0`', 'for example `1.1.1` → `1.2.0`'
+          $content = $content -replace 'for example `1\.1\.1` → `2\.0\.0`', 'for example `1.1.1` → `2.0.0`'
+          Set-Content -Path $readmePath -Value $content
 
       - name: Commit version bump
         shell: pwsh
@@ -72,7 +82,7 @@ jobs:
           [xml]$project = Get-Content "working/RedGrape.Templates.csproj"
           $version = $project.SelectSingleNode("//PackageVersion").InnerText
 
-          git add working/RedGrape.Templates.csproj
+          git add working/RedGrape.Templates.csproj README.md
           git commit -m "bump template version $version"
           git push origin HEAD:main
 
