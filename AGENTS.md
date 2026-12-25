@@ -28,7 +28,6 @@ This repository is a .NET Clean Architecture template. Keep agent work focused a
 
 
 ## Development Workflow
-
 1. **Issue Selection**
    - Ask for the GitHub issue number before starting development.
    - Fetch and read the issue details from GitHub.
@@ -53,3 +52,6 @@ This repository is a .NET Clean Architecture template. Keep agent work focused a
    - Never push changes to the remote repository without my explicit permission.
    - This restriction applies even after a commit has been created.
    - Wait for my confirmation before every push.
+   
+## create GitHub Issue
+	- Print the description and body.
