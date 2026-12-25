@@ -65,3 +65,4 @@ When a pull request is merged into `main`, the workflow updates `working/RedGrap
 - `feat!: ...` → major bump, for example `1.1.1` → `2.0.0`
 
 Use one of these prefixes in the pull request title so the versioning workflow can choose the correct next version.
+
