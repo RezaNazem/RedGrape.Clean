@@ -25,3 +25,18 @@ Now you can create your project with a name of your choice.
 ```cs
 dotnet new RedGrape.Clean -n MyProject
 ```
+
+### Restore and build locally
+
+To restore and build the template package locally:
+
+```cs
+dotnet restore working/RedGrape.Templates.csproj
+dotnet build working/RedGrape.Templates.csproj
+```
+
+To build the full template solution:
+
+```cs
+dotnet build working/content/RedGrape.Clean.Template/RedGrape.sln
+```
