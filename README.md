@@ -40,3 +40,18 @@ To build the full template solution:
 ```cs
 dotnet build working/content/RedGrape.Clean.Template/RedGrape.sln
 ```
+
+### Publish to NuGet.org with GitHub Actions
+
+This repository includes a GitHub Actions workflow at `.github/workflows/build.yml` that publishes the template package to NuGet.org when code is pushed to `main`.
+
+To use trusted publishing:
+
+1. In your NuGet.org account, add a Trusted Publishing policy for:
+   - Repository owner: `RezaNazem`
+   - Repository: `RedGrape.Clean`
+   - Workflow file: `build.yml`
+2. In GitHub, add this repository secret:
+   - `NUGET_USERNAME` = your NuGet.org profile username
+
+The workflow uses OIDC to request a short-lived NuGet API key during the publish step, so you do not need to store a long-lived NuGet API key in GitHub Secrets.
