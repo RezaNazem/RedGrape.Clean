@@ -1,0 +1,55 @@
+name: Build and Publish NuGet
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore template package
+        run: dotnet restore working/RedGrape.Templates.csproj
+
+      - name: Build template package
+        run: dotnet build working/RedGrape.Templates.csproj -c Release --no-restore
+
+      - name: Pack template package
+        run: dotnet pack working/RedGrape.Templates.csproj -c Release --no-build
+
+      - name: NuGet login (OIDC)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USERNAME }}
+
+      - name: Publish package to NuGet
+        shell: pwsh
+        run: |
+          $package = Get-ChildItem -Path "working/bin/Release" -Filter "RedGrape.Templates.*.nupkg" |
+            Where-Object { $_.Name -notlike "*.symbols.nupkg" } |
+            Sort-Object LastWriteTime -Descending |
+            Select-Object -First 1
+
+          if (-not $package) {
+            throw "No NuGet package found in working/bin/Release."
+          }
+
+          dotnet nuget push $package.FullName `
+            --source https://api.nuget.org/v3/index.json `
+            --api-key ${{ steps.login.outputs.NUGET_API_KEY }} `
+            --skip-duplicate
