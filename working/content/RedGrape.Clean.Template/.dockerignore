@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+**/logs/
+.git/
+.vs/
+**/*.user
+**/*.suo
+**/*.userosscache
+**/*.sln.docstates
+**/*.psess
+**/*.vsp
+**/*.pidb
+**/*.cache
+**/*.pdb
+**/TestResults/

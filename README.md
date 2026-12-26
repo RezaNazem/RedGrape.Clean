@@ -41,6 +41,28 @@ To build the full template solution:
 dotnet build working/content/RedGrape.Clean.Template/RedGrape.sln
 ```
 
+### Run a generated project with Docker
+
+The template includes Docker support in the generated project:
+
+- `Dockerfile`
+- `docker-compose.yml`
+- `.dockerignore`
+
+#### Prerequisites
+
+- Docker Desktop or Docker Engine with Docker Compose support
+
+#### Run
+
+From the generated project root, run:
+
+```bash
+docker compose up --build
+```
+
+This starts the application and the SQL Server Express container defined in `docker-compose.yml`.
+
 ### Publish to NuGet.org with GitHub Actions
 
 This repository includes a GitHub Actions workflow at `.github/workflows/build.yml` that publishes the template package to NuGet.org when a pull request is merged into `main`.
