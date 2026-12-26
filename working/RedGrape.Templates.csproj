@@ -3,7 +3,7 @@
     <!-- The package metadata. Fill in the properties marked as TODO below -->
     <!-- Follow the instructions on https://learn.microsoft.com/en-us/nuget/create-packages/package-authoring-best-practices -->
     <PackageId>RedGrape.Templates</PackageId>
-    <PackageVersion>1.2.1</PackageVersion>
+    <PackageVersion>1.3.0</PackageVersion>
     <Title>The RedGrape Templates</Title>
     <Authors>TheRedGrape</Authors>
     <Description>The RedGrape Templates</Description>
